@@ -6,7 +6,7 @@
     android:background="@color/background"
     android:orientation="vertical">
 
-    <!-- Search & Barcode Header Bar (Matching Screen 6) -->
+    <!-- Search, Voice & Barcode Header Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -32,14 +32,24 @@
                 android:minHeight="@dimen/min_touch_target" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Voice POS Mic Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVoicePos"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_xs"
+            android:minHeight="@dimen/min_touch_target"
+            app:cornerRadius="@dimen/card_corner_radius"
+            app:icon="@drawable/ic_nav_ai" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnScanBarcode"
             style="@style/Widget.Material3.Button.Icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_marginStart="@dimen/spacing_xs"
             android:minHeight="@dimen/min_touch_target"
-            android:text="@string/action_scan_barcode"
             app:cornerRadius="@dimen/card_corner_radius"
             app:icon="@drawable/ic_barcode_scan" />
     </LinearLayout>
@@ -115,7 +125,7 @@
             android:paddingHorizontal="@dimen/screen_padding_horizontal"
             android:paddingVertical="@dimen/spacing_sm" />
 
-        <!-- Cart Summary Drawer Card (Matching Screens 8 & 10) -->
+        <!-- Cart Summary Drawer Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardCartSummary"
             android:layout_width="match_parent"
@@ -144,8 +154,48 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvCartItems"
                     android:layout_width="match_parent"
-                    android:layout_height="110dp"
+                    android:layout_height="100dp"
                     android:layout_marginTop="4dp" />
+
+                <!-- AI Smart Cross-Sell Banner -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardSmartCrossSell"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/primary_container"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:id="@+id/tvCrossSellText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:textColor="@color/on_primary_container"
+                            android:textSize="11sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddCombo"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:paddingHorizontal="8dp"
+                            android:text="+ Add Combo"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <View
                     android:layout_width="match_parent"

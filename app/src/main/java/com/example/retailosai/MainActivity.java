@@ -9,6 +9,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
 import com.example.retailosai.databinding.ActivityMainBinding;
+import com.example.retailosai.features.ai.dialogs.AiCopilotBottomSheetDialogFragment;
 import com.example.retailosai.features.auth.LoginActivity;
 import com.example.retailosai.features.sync.SyncQueueActivity;
 
@@ -38,6 +39,11 @@ public class MainActivity extends AppCompatActivity {
 
         binding.chipStatus.setOnClickListener(v -> {
             startActivity(new Intent(this, SyncQueueActivity.class));
+        });
+
+        binding.tvHeaderGreeting.setOnClickListener(v -> {
+            AiCopilotBottomSheetDialogFragment copilotDialog = AiCopilotBottomSheetDialogFragment.newInstance();
+            copilotDialog.show(getSupportFragmentManager(), "ai_copilot");
         });
     }
 

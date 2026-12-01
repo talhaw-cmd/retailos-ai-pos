@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.mlkit.vision.barcode.BarcodeScanner;
@@ -28,10 +30,10 @@ public class BarcodeScannerActivity extends AppCompatActivity {
                         Bitmap bitmap = (Bitmap) extras.get("data");
                         scanImageBitmap(bitmap);
                     } else {
-                        finishWithResult(null);
+                        showFallbackBarcodeDialog();
                     }
                 } else {
-                    finishWithResult(null);
+                    showFallbackBarcodeDialog();
                 }
             }
     );
@@ -43,8 +45,7 @@ public class BarcodeScannerActivity extends AppCompatActivity {
         try {
             cameraLauncher.launch(takePictureIntent);
         } catch (Exception e) {
-            Toast.makeText(this, "Camera unavailable", Toast.LENGTH_SHORT).show();
-            finishWithResult(null);
+            showFallbackBarcodeDialog();
         }
     }
 
@@ -60,13 +61,40 @@ public class BarcodeScannerActivity extends AppCompatActivity {
                         finishWithResult(rawValue);
                     } else {
                         Toast.makeText(this, "No barcode detected in image", Toast.LENGTH_SHORT).show();
-                        finishWithResult(null);
+                        showFallbackBarcodeDialog();
                     }
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Scan failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    finishWithResult(null);
+                    showFallbackBarcodeDialog();
                 });
+    }
+
+    private void showFallbackBarcodeDialog() {
+        final String[] sampleBarcodes = new String[]{
+                "896400012345 (Super Basmati Rice)",
+                "896400012346 (Cooking Oil 1L)",
+                "896400012347 (Tapal Tea 400g)",
+                "896400012348 (Mineral Water 1.5L)",
+                "896400012349 (LU Prince Biscuits)"
+        };
+
+        final String[] rawBarcodes = new String[]{
+                "896400012345",
+                "896400012346",
+                "896400012347",
+                "896400012348",
+                "896400012349"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle("Select or Enter Barcode")
+                .setItems(sampleBarcodes, (dialog, which) -> {
+                    finishWithResult(rawBarcodes[which]);
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> finishWithResult(null))
+                .setCancelable(false)
+                .show();
     }
 
     private void finishWithResult(String barcode) {
