@@ -1,19 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand Primary Colors -->
     <color name="primary">#2563EB</color>
+    <color name="primary_dark">#1D4ED8</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#DBEAFE</color>
+    <color name="primary_container">#EFF6FF</color>
     <color name="on_primary_container">#1E3A8A</color>
 
-    <color name="background">#F7F9FC</color>
+    <!-- Background & Surface -->
+    <color name="background">#F8FAFC</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_variant">#F1F5F9</color>
 
-    <color name="text_primary">#172033</color>
+    <!-- Text Colors -->
+    <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
 
+    <!-- Status & Badges -->
     <color name="success">#16A34A</color>
+    <color name="success_container">#DCFCE7</color>
+    <color name="on_success_container">#15803D</color>
+
     <color name="warning">#D97706</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="on_warning_container">#B45309</color>
+
     <color name="danger">#DC2626</color>
+    <color name="danger_container">#FEE2E2</color>
+    <color name="on_danger_container">#B91C1C</color>
+
+    <!-- Divider & Strokes -->
     <color name="divider">#E2E8F0</color>
+    <color name="border_light">#E5E7EB</color>
+
+    <!-- Chart Colors -->
+    <color name="chart_blue">#2563EB</color>
+    <color name="chart_cyan">#06B6D4</color>
+    <color name="chart_grid">#CBD5E1</color>
 </resources>

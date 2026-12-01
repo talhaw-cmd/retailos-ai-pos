@@ -29,6 +29,30 @@
             android:name=".features.pos.scanner.BarcodeScannerActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".features.business.CustomersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.business.SuppliersActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.business.ExpensesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.business.ReportsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.sync.SyncQueueActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.ai.ocr.InvoiceOcrActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

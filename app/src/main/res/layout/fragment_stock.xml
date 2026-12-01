@@ -10,7 +10,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Search & Filter Bar -->
+        <!-- Search Bar Header (Matching Screen 15) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,17 +38,97 @@
 
         </LinearLayout>
 
-        <!-- Low Stock Banner Alert -->
+        <!-- Metrics Overview Row (Matching Screen 14) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/screen_padding_horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/border_light"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stock_total_items"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="1024"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/card_corner_radius"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/border_light"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stock_total_value"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Rs. 23K"
+                        android:textColor="@color/primary"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Restock Alert Banner (Matching Screen 14) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardLowStockBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/screen_padding_horizontal"
-            android:layout_marginBottom="@dimen/spacing_xs"
-            app:cardBackgroundColor="#FEF2F2"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:layout_marginBottom="4dp"
+            app:cardBackgroundColor="@color/warning_container"
             app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="0dp"
-            app:strokeColor="#FCA5A5"
+            app:strokeColor="@color/warning"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -63,7 +143,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/label_low_stock"
                     android:src="@drawable/ic_nav_stock"
-                    app:tint="@color/danger" />
+                    app:tint="@color/warning" />
 
                 <TextView
                     android:id="@+id/tvLowStockAlertText"
@@ -72,7 +152,7 @@
                     android:layout_marginStart="@dimen/spacing_sm"
                     android:layout_weight="1"
                     android:text="@string/stock_low_alert"
-                    android:textColor="@color/danger"
+                    android:textColor="@color/on_warning_container"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>

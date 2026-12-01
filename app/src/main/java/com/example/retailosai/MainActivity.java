@@ -10,6 +10,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.example.retailosai.databinding.ActivityMainBinding;
 import com.example.retailosai.features.auth.LoginActivity;
+import com.example.retailosai.features.sync.SyncQueueActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -34,6 +35,10 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
         }
+
+        binding.chipStatus.setOnClickListener(v -> {
+            startActivity(new Intent(this, SyncQueueActivity.class));
+        });
     }
 
     public void navigateToDestination(int destinationId) {
