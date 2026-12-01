@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & General -->
+    <string name="app_name">RetailOS AI</string>
+    <string name="app_tagline">Smart POS &amp; Intelligent Retail Manager</string>
+    <string name="currency_pkr">PKR</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline Mode</string>
+    <string name="status_syncing">Syncing Queue…</string>
+    <string name="cashier_role">Cashier / Manager</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_pos">POS</string>
+    <string name="nav_stock">Stock</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_more">More</string>
+
+    <!-- Authentication Screen -->
+    <string name="auth_title">RetailOS AI Sign In</string>
+    <string name="auth_subtitle">Enter store &amp; terminal credentials</string>
+    <string name="label_store_id">Store ID / Terminal Code</string>
+    <string name="hint_store_id">e.g. STORE-PK-042</string>
+    <string name="label_email">Email / Username</string>
+    <string name="hint_email">cashier@retailos.pk</string>
+    <string name="label_password">Password</string>
+    <string name="hint_password">••••••••</string>
+    <string name="btn_sign_in">Sign In to POS</string>
+    <string name="err_store_id_required">Store ID required</string>
+    <string name="err_email_required">Email required</string>
+    <string name="err_password_required">Password required</string>
+
+    <!-- Dashboard (Home) -->
+    <string name="dash_today_sales">Today\'s Sales</string>
+    <string name="dash_orders_count">Today\'s Transactions</string>
+    <string name="dash_low_stock_items">Low Stock Items</string>
+    <string name="dash_quick_actions">Quick POS Actions</string>
+    <string name="action_new_sale">New Sale</string>
+    <string name="action_scan_barcode">Scan Barcode</string>
+    <string name="action_add_product">Add Product</string>
+    <string name="action_supplier_invoice">Scan Invoice OCR</string>
+    <string name="dash_recent_sales">Recent Sales Activity</string>
+    <string name="dash_view_all_sales">View All Sales</string>
+
+    <!-- POS Screen -->
+    <string name="pos_search_hint">Search product name or barcode…</string>
+    <string name="pos_cat_all">All</string>
+    <string name="pos_cat_grocery">Grocery</string>
+    <string name="pos_cat_beverages">Beverages</string>
+    <string name="pos_cat_personal_care">Personal Care</string>
+    <string name="pos_cat_snacks">Snacks</string>
+    <string name="pos_cart_title">Current Cart</string>
+    <string name="pos_cart_empty">Cart is empty. Tap products to add.</string>
+    <string name="pos_subtotal">Subtotal</string>
+    <string name="pos_tax">GST / Tax</string>
+    <string name="pos_discount">Discount</string>
+    <string name="pos_total">Total Amount</string>
+    <string name="btn_checkout">Proceed to Checkout</string>
+
+    <!-- Stock Screen -->
+    <string name="stock_title">Stock &amp; Inventory</string>
+    <string name="stock_search_hint">Filter inventory by name/SKU/barcode…</string>
+    <string name="stock_low_alert">Low stock warnings detected for 3 items</string>
+    <string name="stock_col_item">Item</string>
+    <string name="stock_col_quantity">In Stock</string>
+    <string name="stock_col_price">Selling Price</string>
+    <string name="stock_btn_add">Add Product</string>
+    <string name="label_low_stock">Low Stock</string>
+
+    <!-- AI Hub Screen -->
+    <string name="ai_hub_title">RetailOS AI Intelligence</string>
+    <string name="ai_ocr_title">Supplier Invoice OCR Scanner</string>
+    <string name="ai_ocr_desc">Scan printed supplier invoices using ML Kit Text Recognition for human verification before stock updating.</string>
+    <string name="ai_reorder_title">Smart Stock Reorder Recommendation</string>
+    <string name="ai_reorder_desc">AI predictive reorder suggestions based on actual local store sales velocity.</string>
+    <string name="ai_demand_title">Demand Forecasting &amp; Trend Insights</string>
+    <string name="ai_demand_desc">Real-time sales breakdown &amp; peak hours analysis for inventory optimization.</string>
+
+    <!-- More / Business Modules -->
+    <string name="more_title">Retail Management &amp; Settings</string>
+    <string name="mod_customers">Customer Management</string>
+    <string name="mod_suppliers">Suppliers &amp; Vendors</string>
+    <string name="mod_purchases">Purchase Orders</string>
+    <string name="mod_expenses">Business Expenses</string>
+    <string name="mod_employees">Employees &amp; Staff</string>
+    <string name="mod_reports">Sales &amp; Profit Reports</string>
+    <string name="mod_sync_queue">Offline Sync Queue</string>
+    <string name="mod_store_settings">Terminal &amp; Store Setup</string>
+    <string name="btn_sign_out">Sign Out</string>
+
+    <!-- Payment Methods -->
+    <string name="pay_cash">Cash</string>
+    <string name="pay_jazzcash">JazzCash (Ref Verify)</string>
+    <string name="pay_bank">Bank Transfer</string>
+    <string name="pay_card">Card</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_verify">Verify Payment</string>
+</resources>

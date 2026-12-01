@@ -1,0 +1,77 @@
+package com.example.retailosai.features.pos;
+
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Transformations;
+
+import com.example.retailosai.data.local.entity.CartItemEntity;
+import com.example.retailosai.data.local.entity.ProductEntity;
+import com.example.retailosai.data.repository.ProductRepository;
+import com.example.retailosai.data.repository.SaleRepository;
+
+import java.util.List;
+
+public class PosViewModel extends AndroidViewModel {
+
+    private final ProductRepository productRepository;
+    private final SaleRepository saleRepository;
+
+    private final MutableLiveData<String> searchQuery = new MutableLiveData<>("");
+    private final MutableLiveData<String> selectedCategory = new MutableLiveData<>("All");
+
+    private final LiveData<List<ProductEntity>> productsLiveData;
+    private final LiveData<List<CartItemEntity>> cartItemsLiveData;
+    private final LiveData<Double> cartTotalLiveData;
+
+    public PosViewModel(@NonNull Application application) {
+        super(application);
+        this.productRepository = new ProductRepository(application);
+        this.saleRepository = new SaleRepository(application);
+
+        this.productsLiveData = Transformations.switchMap(searchQuery, query -> {
+            if (query != null && !query.trim().isEmpty()) {
+                return productRepository.searchProducts(query);
+            }
+            return Transformations.switchMap(selectedCategory, category -> productRepository.getProductsByCategory(category));
+        });
+
+        this.cartItemsLiveData = saleRepository.getCartItems();
+        this.cartTotalLiveData = saleRepository.getCartTotal();
+    }
+
+    public LiveData<List<ProductEntity>> getProducts() {
+        return productsLiveData;
+    }
+
+    public LiveData<List<CartItemEntity>> getCartItems() {
+        return cartItemsLiveData;
+    }
+
+    public LiveData<Double> getCartTotal() {
+        return cartTotalLiveData;
+    }
+
+    public void setSearchQuery(String query) {
+        searchQuery.setValue(query);
+    }
+
+    public void setSelectedCategory(String category) {
+        selectedCategory.setValue(category);
+    }
+
+    public void addToCart(ProductEntity product) {
+        saleRepository.addToCart(product, null);
+    }
+
+    public void updateCartQuantity(CartItemEntity item, int newQuantity) {
+        saleRepository.updateCartItemQuantity(item, newQuantity, null);
+    }
+
+    public void clearCart() {
+        saleRepository.clearCart(null);
+    }
+}
