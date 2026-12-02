@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import com.example.retailosai.data.repository.KhataRepository;
 import com.example.retailosai.data.repository.SaleRepository;
 import com.example.retailosai.databinding.DialogCheckoutBinding;
 
@@ -26,6 +27,7 @@ public class CheckoutDialogFragment extends DialogFragment {
 
     private DialogCheckoutBinding binding;
     private SaleRepository saleRepository;
+    private KhataRepository khataRepository;
     private double cartTotal = 0.0;
     private String selectedPaymentMethod = "Cash";
     private OnCheckoutSuccessListener listener;
@@ -49,6 +51,7 @@ public class CheckoutDialogFragment extends DialogFragment {
             cartTotal = getArguments().getDouble("total_amount", 0.0);
         }
         saleRepository = new SaleRepository(requireContext());
+        khataRepository = new KhataRepository(requireContext());
     }
 
     @Nullable
@@ -63,7 +66,7 @@ public class CheckoutDialogFragment extends DialogFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        binding.tvCheckoutTotal.setText(String.format(Locale.getDefault(), "Total Amount: PKR %.2f", cartTotal));
+        binding.tvCheckoutTotal.setText(String.format(Locale.getDefault(), "Total Amount: Rs. %.2f", cartTotal));
         binding.togglePaymentMethod.check(binding.btnPayCash.getId());
 
         setupListeners();
@@ -92,10 +95,10 @@ public class CheckoutDialogFragment extends DialogFragment {
                 selectedPaymentMethod = "JazzCash";
                 binding.layoutCashDetails.setVisibility(View.GONE);
                 binding.tilPaymentRef.setVisibility(View.VISIBLE);
-            } else if (checkedId == binding.btnPayBank.getId()) {
-                selectedPaymentMethod = "Bank Transfer";
+            } else if (checkedId == binding.btnPayKhata.getId()) {
+                selectedPaymentMethod = "Khata (Udhaar)";
                 binding.layoutCashDetails.setVisibility(View.GONE);
-                binding.tilPaymentRef.setVisibility(View.VISIBLE);
+                binding.tilPaymentRef.setVisibility(View.GONE);
             }
         });
 
@@ -121,7 +124,7 @@ public class CheckoutDialogFragment extends DialogFragment {
         String input = binding.etCashTendered.getText() != null
                 ? binding.etCashTendered.getText().toString().trim() : "";
         if (input.isEmpty()) {
-            binding.tvChangeAmount.setText("Change Due: PKR 0.00");
+            binding.tvChangeAmount.setText("Change Due: Rs. 0.00");
             return;
         }
 
@@ -129,12 +132,12 @@ public class CheckoutDialogFragment extends DialogFragment {
             double tendered = Double.parseDouble(input);
             double change = tendered - cartTotal;
             if (change >= 0) {
-                binding.tvChangeAmount.setText(String.format(Locale.getDefault(), "Change Due: PKR %.2f", change));
+                binding.tvChangeAmount.setText(String.format(Locale.getDefault(), "Change Due: Rs. %.2f", change));
             } else {
                 binding.tvChangeAmount.setText("Insufficient Cash Received");
             }
         } catch (NumberFormatException e) {
-            binding.tvChangeAmount.setText("Change Due: PKR 0.00");
+            binding.tvChangeAmount.setText("Change Due: Rs. 0.00");
         }
     }
 
@@ -142,7 +145,7 @@ public class CheckoutDialogFragment extends DialogFragment {
         String paymentRef = binding.etPaymentRef.getText() != null
                 ? binding.etPaymentRef.getText().toString().trim() : "";
 
-        if (!selectedPaymentMethod.equals("Cash") && paymentRef.isEmpty()) {
+        if (selectedPaymentMethod.equals("JazzCash") && paymentRef.isEmpty()) {
             binding.tilPaymentRef.setError("Reference TID required for verification");
             return;
         }
@@ -152,13 +155,17 @@ public class CheckoutDialogFragment extends DialogFragment {
         saleRepository.processCheckout(
                 selectedPaymentMethod,
                 paymentRef,
-                1L, // Default customer ID
-                "Walk-in Customer",
-                0.0, // Tax
-                0.0, // Discount
+                2L, // Ali Khan (Udhaar Customer)
+                "Ali Khan",
+                0.0,
+                0.0,
                 new SaleRepository.CheckoutCallback() {
                     @Override
                     public void onSuccess(String saleNumber) {
+                        if (selectedPaymentMethod.contains("Khata")) {
+                            khataRepository.recordCreditSale(2L, "Ali Khan", cartTotal, saleNumber, null);
+                        }
+
                         if (getActivity() != null) {
                             getActivity().runOnUiThread(() -> {
                                 Toast.makeText(getContext(), "Sale Completed: " + saleNumber, Toast.LENGTH_SHORT).show();

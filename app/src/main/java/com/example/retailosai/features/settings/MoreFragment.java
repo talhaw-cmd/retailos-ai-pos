@@ -17,7 +17,7 @@ import com.example.retailosai.features.business.CustomersActivity;
 import com.example.retailosai.features.business.ExpensesActivity;
 import com.example.retailosai.features.business.ReportsActivity;
 import com.example.retailosai.features.business.SuppliersActivity;
-import com.example.retailosai.features.sync.SyncQueueActivity;
+import com.example.retailosai.features.khata.KhataActivity;
 
 public class MoreFragment extends Fragment {
 
@@ -34,6 +34,10 @@ public class MoreFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        binding.itemKhata.setOnClickListener(v -> {
+            startActivity(new Intent(requireContext(), KhataActivity.class));
+        });
 
         binding.itemCustomers.setOnClickListener(v -> {
             startActivity(new Intent(requireContext(), CustomersActivity.class));

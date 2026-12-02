@@ -27,13 +27,17 @@
         android:theme="@style/Theme.RetailOSAI">
 
         <activity
-            android:name=".features.auth.LoginActivity"
+            android:name=".features.splash.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".features.auth.LoginActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
@@ -57,6 +61,14 @@
 
         <activity
             android:name=".features.business.ReportsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.khata.KhataActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.khata.KhataDetailActivity"
             android:exported="false" />
 
         <activity

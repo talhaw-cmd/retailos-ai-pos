@@ -1,7 +1,9 @@
 package com.example.retailosai.features.pos;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.text.Editable;
@@ -15,6 +17,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -30,7 +33,6 @@ import com.example.retailosai.features.pos.dialogs.ReceiptDialogFragment;
 import com.example.retailosai.features.pos.scanner.BarcodeScannerActivity;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 public class PosFragment extends Fragment {
@@ -41,6 +43,28 @@ public class PosFragment extends Fragment {
     private CartAdapter cartAdapter;
     private VoicePosAssistant voicePosAssistant;
     private double currentCartTotal = 0.0;
+
+    private final ActivityResultLauncher<String> cameraPermissionLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            isGranted -> {
+                if (isGranted) {
+                    launchBarcodeScanner();
+                } else {
+                    Toast.makeText(getContext(), "Camera permission required for scanning barcodes", Toast.LENGTH_SHORT).show();
+                }
+            }
+    );
+
+    private final ActivityResultLauncher<String> audioPermissionLauncher = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(),
+            isGranted -> {
+                if (isGranted) {
+                    launchSpeechRecognizer();
+                } else {
+                    Toast.makeText(getContext(), "Microphone permission required for Voice POS Assistant", Toast.LENGTH_SHORT).show();
+                }
+            }
+    );
 
     private final ActivityResultLauncher<Intent> barcodeScannerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
@@ -165,22 +189,37 @@ public class PosFragment extends Fragment {
 
     private void setupVoiceAndBarcodeButtons() {
         binding.btnScanBarcode.setOnClickListener(v -> {
-            Intent intent = new Intent(requireContext(), BarcodeScannerActivity.class);
-            barcodeScannerLauncher.launch(intent);
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                launchBarcodeScanner();
+            } else {
+                cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+            }
         });
 
         binding.btnVoicePos.setOnClickListener(v -> {
-            try {
-                Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
-                intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Say product name & quantity (e.g. 2 Rice, Tapal Tea)...");
-                speechRecognizerLauncher.launch(intent);
-            } catch (Exception e) {
-                // Fallback simulate voice command for testing
-                processVoiceCommand("2 Super Basmati Rice");
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                launchSpeechRecognizer();
+            } else {
+                audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO);
             }
         });
+    }
+
+    private void launchBarcodeScanner() {
+        Intent intent = new Intent(requireContext(), BarcodeScannerActivity.class);
+        barcodeScannerLauncher.launch(intent);
+    }
+
+    private void launchSpeechRecognizer() {
+        try {
+            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
+            intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Say product name & quantity (e.g. 2 Rice, Tapal Tea)...");
+            speechRecognizerLauncher.launch(intent);
+        } catch (Exception e) {
+            processVoiceCommand("2 Super Basmati Rice");
+        }
     }
 
     private void setupSearchInput() {
@@ -224,7 +263,6 @@ public class PosFragment extends Fragment {
         viewModel.getCartItems().observe(getViewLifecycleOwner(), cartItems -> {
             cartAdapter.setCartItems(cartItems);
 
-            // Evaluate AI Smart Cross-Sell Recommendation
             BasketRecommendationEngine.RecommendationResult recommendation = BasketRecommendationEngine.evaluateBasket(cartItems);
             if (recommendation != null && cartItems != null && !cartItems.isEmpty()) {
                 binding.cardSmartCrossSell.setVisibility(View.VISIBLE);

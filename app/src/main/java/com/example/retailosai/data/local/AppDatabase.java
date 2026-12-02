@@ -12,6 +12,8 @@ import com.example.retailosai.data.local.dao.CartDao;
 import com.example.retailosai.data.local.dao.CategoryDao;
 import com.example.retailosai.data.local.dao.CustomerDao;
 import com.example.retailosai.data.local.dao.ExpenseDao;
+import com.example.retailosai.data.local.dao.KhataDao;
+import com.example.retailosai.data.local.dao.ProductBatchDao;
 import com.example.retailosai.data.local.dao.ProductDao;
 import com.example.retailosai.data.local.dao.SaleDao;
 import com.example.retailosai.data.local.dao.SupplierDao;
@@ -20,6 +22,8 @@ import com.example.retailosai.data.local.entity.CartItemEntity;
 import com.example.retailosai.data.local.entity.CategoryEntity;
 import com.example.retailosai.data.local.entity.CustomerEntity;
 import com.example.retailosai.data.local.entity.ExpenseEntity;
+import com.example.retailosai.data.local.entity.KhataTransactionEntity;
+import com.example.retailosai.data.local.entity.ProductBatchEntity;
 import com.example.retailosai.data.local.entity.ProductEntity;
 import com.example.retailosai.data.local.entity.SaleEntity;
 import com.example.retailosai.data.local.entity.SaleItemEntity;
@@ -38,9 +42,11 @@ import java.util.concurrent.Executors;
         CustomerEntity.class,
         SupplierEntity.class,
         ExpenseEntity.class,
-        SyncQueueEntity.class
+        SyncQueueEntity.class,
+        KhataTransactionEntity.class,
+        ProductBatchEntity.class
     },
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -56,6 +62,8 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract SupplierDao supplierDao();
     public abstract ExpenseDao expenseDao();
     public abstract SyncQueueDao syncQueueDao();
+    public abstract KhataDao khataDao();
+    public abstract ProductBatchDao productBatchDao();
 
     public static AppDatabase getInstance(Context context) {
         if (instance == null) {
@@ -85,6 +93,7 @@ public abstract class AppDatabase extends RoomDatabase {
 
     private static void prepopulateData(AppDatabase db) {
         long now = System.currentTimeMillis();
+        long dayMs = 86400000L;
 
         db.categoryDao().insert(new CategoryEntity("Grocery", "Staple food items & pulses"));
         db.categoryDao().insert(new CategoryEntity("Beverages", "Juices, tea, cold drinks"));
@@ -99,8 +108,17 @@ public abstract class AppDatabase extends RoomDatabase {
         db.productDao().insert(new ProductEntity("896400012350", "Lays Masala 50g", "Snacks", 60.0, 48.0, 2, 10, "Pack", now));
 
         db.customerDao().insert(new CustomerEntity("Walk-in Customer", "00000000000", "guest@retailos.pk", 0, 0.0));
-        db.customerDao().insert(new CustomerEntity("Ali Khan", "03001234567", "ali@gmail.com", 150, 0.0));
+        db.customerDao().insert(new CustomerEntity("Ali Khan", "03001234567", "ali@gmail.com", 150, 2450.0));
+        db.customerDao().insert(new CustomerEntity("Tariq Ahmed", "03219876543", "tariq@yahoo.com", 80, 1200.0));
 
         db.supplierDao().insert(new SupplierEntity("National Foods Distribution", "National Foods Ltd", "04235551234", "orders@national.pk", "Lahore Industrial Area"));
+
+        // Prepopulate Batches (including near-expiry batch for FEFO testing)
+        db.productBatchDao().insertBatch(new ProductBatchEntity(1L, "Super Basmati Rice 5kg", "BATCH-RICE-2025A", 25, now + (180 * dayMs), 1200.0, now));
+        db.productBatchDao().insertBatch(new ProductBatchEntity(4L, "Mineral Water 1.5L", "BATCH-WATER-EXP-SOON", 30, now + (3 * dayMs), 65.0, now));
+
+        // Prepopulate Khata Transactions
+        db.khataDao().insert(new KhataTransactionEntity(2L, "Ali Khan", "DEBIT_CREDIT_SALE", 2450.0, 2450.0, "UDHAAR_CREDIT", "Credit Sale #INV-1092", now - (2 * dayMs)));
+        db.khataDao().insert(new KhataTransactionEntity(3L, "Tariq Ahmed", "DEBIT_CREDIT_SALE", 1200.0, 1200.0, "UDHAAR_CREDIT", "Credit Sale #INV-1095", now - (5 * dayMs)));
     }
 }
