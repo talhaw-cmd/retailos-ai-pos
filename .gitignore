@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+keys.properties
+.env
+google-services.json
+app/google-services.json

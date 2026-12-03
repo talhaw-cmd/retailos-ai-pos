@@ -1,6 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
 }
+
+Properties localProps = new Properties()
+File localPropsFile = project.rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localProps.load(localPropsFile.newDataInputStream())
+}
+String geminiApiKey = localProps.getProperty('gemini.api.key', 'AIzaSyDEMO_KEY_PLACEHOLDER')
+String firebaseProjectId = localProps.getProperty('firebase.project.id', 'retailos-ai')
 
 android {
     namespace 'com.example.retailosai'
@@ -14,6 +23,9 @@ android {
         versionName "0.1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "GEMINI_API_KEY", "\"${geminiApiKey}\""
+        buildConfigField "String", "FIREBASE_PROJECT_ID", "\"${firebaseProjectId}\""
     }
 
     buildTypes {
@@ -30,6 +42,7 @@ android {
 
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
@@ -60,6 +73,12 @@ dependencies {
     annotationProcessor libs.glide.compiler
 
     implementation libs.security.crypto
+
+    // Firebase SDKs
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.auth
+    implementation libs.firebase.firestore
+    implementation libs.firebase.storage
 
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
